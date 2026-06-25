@@ -89,6 +89,9 @@ var whiteList = []approved{
 	// recover for engine
 	{"github.com/matrixorigin/matrixone/pkg/vm/engine/disttae.GlobalStats", "consumeLogtail"},
 
+	// recover dedup load panics so concurrent waiters see the real load failure.
+	{"github.com/matrixorigin/matrixone/pkg/objectio", "dedupLoad"},
+
 	// recover for catching error.
 	// we cannot change the Aliyun SDK interface, so throw and catch errors with panic and recover
 	{"github.com/matrixorigin/matrixone/pkg/fileservice", "catch"},
